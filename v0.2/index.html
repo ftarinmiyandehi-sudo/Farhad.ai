@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="FOREX AI TRADER - bilingual market analysis and paper trading dashboard">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<title>FOREX AI TRADER</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">F</div><div><b>FOREX AI TRADER</b><small id="subtitle">تحلیل بازار و ثبت معاملات آزمایشی</small></div></div>
+  <div class="head-actions"><span class="mode">DEMO / PAPER</span><button id="langBtn" class="btn ghost">English</button></div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <div><span class="eyebrow" data-i18n="workspace">محیط تحلیل بازار</span><h1 data-i18n="title">داشبورد معاملاتی</h1><p class="muted" data-i18n="desc">تحلیل و سیگنال؛ بدون ارسال سفارش به بروکر یا صرافی.</p></div>
+    <div class="feed-state"><i id="feedDot"></i><span id="feedText">در حال بررسی اتصال داده...</span></div>
+  </section>
+  <nav class="tabs" aria-label="Markets">
+    <button class="tab active" data-market="forex">Forex</button>
+    <button class="tab" data-market="spot">Crypto Spot</button>
+    <button class="tab" data-market="futures">Crypto Futures</button>
+  </nav>
+  <section class="stats">
+    <article class="panel stat"><span data-i18n="symbols">نمادها</span><strong id="symbolCount">6</strong><small data-i18n="watching">در دیده‌بان</small></article>
+    <article class="panel stat"><span data-i18n="signals">سیگنال‌های معتبر</span><strong id="signalCount">0</strong><small data-i18n="threshold">حداقل امتیاز ۷۵</small></article>
+    <article class="panel stat"><span data-i18n="updated">آخرین به‌روزرسانی</span><strong id="lastUpdate">—</strong><small id="sourceLabel">Market feed</small></article>
+  </section>
+  <section class="panel">
+    <div class="section-head"><div><span class="eyebrow" data-i18n="marketWatch">دیده‌بان بازار</span><h2 data-i18n="quotes">قیمت‌ها و تحلیل</h2></div><button id="refreshBtn" class="btn primary" data-i18n="refresh">به‌روزرسانی</button></div>
+    <div class="table-wrap"><table><thead><tr><th data-i18n="symbol">نماد</th><th>Bid</th><th>Ask</th><th data-i18n="spread">Spread</th><th data-i18n="signal">سیگنال</th><th data-i18n="score">امتیاز</th><th data-i18n="dataState">وضعیت داده</th></tr></thead><tbody id="marketRows"><tr><td colspan="7" class="empty">در حال دریافت داده...</td></tr></tbody></table></div>
+    <p class="small muted" id="feedNote">قیمت‌ها از منبع عمومی بازار دریافت می‌شوند و الزاماً با قیمت حساب LiteFinance یکسان نیستند.</p>
+  </section>
+  <section class="grid">
+    <article class="panel">
+      <div class="section-head"><div><span class="eyebrow" data-i18n="signalEngine">SIGNAL ENGINE</span><h2 data-i18n="latestSignals">آخرین تحلیل‌ها</h2></div></div>
+      <div id="signalCards" class="signal-list"><div class="empty">هنوز تحلیل معتبری ساخته نشده است.</div></div>
+    </article>
+    <article class="panel">
+      <div class="section-head"><div><span class="eyebrow" data-i18n="risk">RISK CONTROL</span><h2 data-i18n="riskSettings">مدیریت ریسک</h2></div></div>
+      <div class="setting"><span data-i18n="riskTrade">ریسک هر معامله</span><b>1%</b></div>
+      <div class="setting"><span data-i18n="dailyLimit">حد زیان روزانه</span><b>3%</b></div>
+      <div class="setting"><span data-i18n="maxOpen">حداکثر معاملات هم‌زمان</span><b>3</b></div>
+      <div class="setting"><span data-i18n="martingale">مارتینگل</span><b class="off" data-i18n="disabled">غیرفعال</b></div>
+      <p class="notice" data-i18n="riskNote">این تنظیمات فقط برای شبیه‌سازی هستند و اجرای سفارش فعال نیست.</p>
+    </article>
+  </section>
+  <section class="panel">
+    <div class="section-head"><div><span class="eyebrow" data-i18n="paper">PAPER TRADING</span><h2 data-i18n="journal">دفتر معاملات آزمایشی</h2></div><span class="tag">NO REAL ORDERS</span></div>
+    <div class="paper-form">
+      <label><span data-i18n="pair">نماد</span><select id="paperSymbol"></select></label>
+      <label><span data-i18n="side">جهت</span><select id="paperSide"><option value="BUY">BUY</option><option value="SELL">SELL</option></select></label>
+      <label><span data-i18n="entry">قیمت ورود</span><input id="paperEntry" type="number" step="any" placeholder="Entry"></label>
+      <label><span data-i18n="stop">حد ضرر</span><input id="paperSL" type="number" step="any" placeholder="Stop loss"></label>
+      <label><span data-i18n="target">حد سود</span><input id="paperTP" type="number" step="any" placeholder="Take profit"></label>
+      <button id="addPaper" class="btn primary" data-i18n="addTrade">ثبت آزمایشی</button>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th data-i18n="date">زمان</th><th data-i18n="symbol">نماد</th><th data-i18n="side">جهت</th><th data-i18n="entry">ورود</th><th data-i18n="stop">حد ضرر</th><th data-i18n="target">حد سود</th><th data-i18n="status">وضعیت</th></tr></thead><tbody id="paperRows"><tr><td colspan="7" class="empty">معامله آزمایشی ثبت نشده است.</td></tr></tbody></table></div>
+    <button id="clearPaper" class="btn danger ghost" data-i18n="clearJournal">پاک‌کردن دفتر آزمایشی</button>
+  </section>
+  <section class="panel automation">
+    <div><span class="eyebrow" data-i18n="automation">AUTOMATION</span><h2 data-i18n="autoTitle">اجرای خودکار معاملات</h2><p class="muted" data-i18n="autoNote">اجرای خودکار MT5 در این نسخه غیرفعال است؛ هیچ سفارش واقعی یا دمو به LiteFinance ارسال نمی‌شود.</p></div>
+    <span class="locked">🔒 <span data-i18n="locked">قفل است</span></span>
+  </section>
+</main>
+<footer><span>FOREX AI TRADER · V0.2</span><span data-i18n="footer">تحلیل کمکی است؛ تضمین سود نیست.</span></footer>
+<script src="app.js"></script>
+</body></html>
