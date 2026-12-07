@@ -36,5 +36,4 @@ function savePaper(a){localStorage.setItem("fat-paper",JSON.stringify(a));render
 function renderPaper(){const a=getPaper();$("paperRows").innerHTML=a.length?a.slice().reverse().map(x=>`<tr><td>${new Date(x.time).toLocaleString()}</td><td>${x.symbol}</td><td>${x.side}</td><td>${x.entry}</td><td>${x.sl}</td><td>${x.tp}</td><td>${lang==="fa"?"باز آزمایشی":"Paper open"}</td></tr>`).join(""):`<tr><td colspan="7" class="empty">${lang==="fa"?"معامله آزمایشی ثبت نشده است.":"No paper trades yet."}</td></tr>`}
 $("addPaper").onclick=()=>{const symbol=$("paperSymbol").value,side=$("paperSide").value,entry=+$("paperEntry").value,sl=+$("paperSL").value,tp=+$("paperTP").value;if(!symbol||!entry||!sl||!tp){alert(lang==="fa"?"همه قیمت‌ها را وارد کن.":"Enter all prices.");return}if(side==="BUY"&&!(sl<entry&&tp>entry)||side==="SELL"&&!(sl>entry&&tp<entry)){alert(lang==="fa"?"ترتیب ورود، حد ضرر و حد سود صحیح نیست.":"Invalid entry/SL/TP order.");return}const a=getPaper();a.push({symbol,side,entry,sl,tp,time:new Date().toISOString()});savePaper(a);$("paperEntry").value=$("paperSL").value=$("paperTP").value=""};
 $("clearPaper").onclick=()=>{if(confirm(lang==="fa"?"دفتر معاملات آزمایشی پاک شود؟":"Clear paper journal?"))savePaper([])};
-setLang();loadMarket();setInterval(loadMarket,60000);
-setInterval(loadMarket,60000);
+setLang();loadMarket();setInterval(loadMarket,5000);
