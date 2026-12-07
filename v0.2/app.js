@@ -37,3 +37,4 @@ function renderPaper(){const a=getPaper();$("paperRows").innerHTML=a.length?a.sl
 $("addPaper").onclick=()=>{const symbol=$("paperSymbol").value,side=$("paperSide").value,entry=+$("paperEntry").value,sl=+$("paperSL").value,tp=+$("paperTP").value;if(!symbol||!entry||!sl||!tp){alert(lang==="fa"?"همه قیمت‌ها را وارد کن.":"Enter all prices.");return}if(side==="BUY"&&!(sl<entry&&tp>entry)||side==="SELL"&&!(sl>entry&&tp<entry)){alert(lang==="fa"?"ترتیب ورود، حد ضرر و حد سود صحیح نیست.":"Invalid entry/SL/TP order.");return}const a=getPaper();a.push({symbol,side,entry,sl,tp,time:new Date().toISOString()});savePaper(a);$("paperEntry").value=$("paperSL").value=$("paperTP").value=""};
 $("clearPaper").onclick=()=>{if(confirm(lang==="fa"?"دفتر معاملات آزمایشی پاک شود؟":"Clear paper journal?"))savePaper([])};
 setLang();loadMarket();setInterval(loadMarket,60000);
+setInterval(loadMarket,60000);
